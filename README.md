@@ -17,6 +17,8 @@ Small, complete apps built with [Kalvato](https://kalvato.com), an open-source a
 
 You need the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer, and SQL Server LocalDB or Docker.
 
+The samples are set up for SQL Server and PostgreSQL. Kalvato itself works with [more databases](https://github.com/kalvato/kalvato/blob/main/docs/guide.md#databases), such as MySQL, MariaDB, Oracle, SQLite and MongoDB.
+
 ```
 cd order-desk
 dotnet run

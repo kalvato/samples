@@ -31,7 +31,7 @@ Then open <http://localhost:5107>, and sign in with one of these accounts. The p
 | `marco@riverside.example.com` | Office | Everybody, with pay and private notes |
 | `hanna@riverside.example.com` | Trainer | The people in the football teams, without pay and notes |
 
-The first start creates the database and fills it with sample data. For another SQL Server or PostgreSQL, change the connection in `appsettings.json`.
+The first start creates the database and fills it with sample data. This sample is set up for SQL Server and PostgreSQL. To use a server of your own, change the connection in `appsettings.json`. Kalvato itself works with [more databases](https://github.com/kalvato/kalvato/blob/main/docs/guide.md#databases), such as MySQL, MariaDB, Oracle, SQLite and MongoDB.
 
 ## Try this
 

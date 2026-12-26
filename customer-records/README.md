@@ -25,7 +25,7 @@ dotnet run --launch-profile postgres
 
 Then open <http://localhost:5105>. The first start creates the database and fills it with sample data.
 
-For another SQL Server or PostgreSQL, change the connection in `appsettings.json`.
+This sample is set up for SQL Server and PostgreSQL. To use a server of your own, change the connection in `appsettings.json`. Kalvato itself works with [more databases](https://github.com/kalvato/kalvato/blob/main/docs/guide.md#databases), such as MySQL, MariaDB, Oracle, SQLite and MongoDB.
 
 ## Try this
 

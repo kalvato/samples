@@ -10,8 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Kalvato" Version="0.3.2" />
-    <PackageReference Include="Kalvato.Identity" Version="0.3.2" />
+    <PackageReference Include="Kalvato" Version="0.4.0" />
+    <PackageReference Include="Kalvato.Identity" Version="0.4.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.31" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
