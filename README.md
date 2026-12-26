@@ -8,6 +8,7 @@ Small, complete apps built with [Kalvato](https://kalvato.com), an open-source a
 | [Bookings](bookings) | Appointments on a calendar. Drag one to move it |
 | [Help desk](help-desk) | Requests on a board, from new to solved |
 | [Stock and products](stock) | Pictures, prices and amounts, changed right in the list |
+| [Customer records](customer-records) | Contacts, files and conversations, with comments from the whole team |
 
 ## Run one
 
