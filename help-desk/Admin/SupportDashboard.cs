@@ -15,7 +15,7 @@ public sealed class SupportDashboard : Dashboard
         .Chart<Ticket>("New tickets by topic", w => w.On(t => t.CreatedAt).Series(t => t.Topic).Bar())
         .Chart<Ticket>("Solved by", w => w.Where(t => t.Status == TicketStatus.Solved).On(t => t.SolvedAt).By(t => t.Assignee!.Name))
         .Table<Ticket>("Due first", t => t
-            .Column(x => x.Subject).Column(x => x.Priority).Badge().Column(x => x.DueAt).Label("Due")
+            .Column(x => x.Subject).Column(x => x.Priority).Badge().Column(x => x.DueAt).Label("Due").Ago()
             .DefaultSort(x => x.DueAt), w => w.Where(t => t.Status != TicketStatus.Solved).Rows(6))
         .Feed<Ticket>("Latest tickets", t => t.CreatedAt, t => t
             .Column(x => x.Customer.Name).Label("Customer").Column(x => x.Status).Badge(), w => w.Rows(5).Span(2));

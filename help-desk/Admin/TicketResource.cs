@@ -26,7 +26,7 @@ public sealed class TicketResource : Resource<Ticket>
             .Column(x => x.Priority).Badge().Sortable()
             .Column(x => x.Status).Badge().Sortable()
             .Column(x => x.Assignee!.Name).Label("Assignee").Sortable()
-            .Column(x => x.DueAt).Label("Due").Sortable()
+            .Column(x => x.DueAt).Label("Due").Ago().Sortable()
             .Column(x => x.CreatedAt).Label("Created").Sortable().Hidden()
             .Filter(x => x.Assignee)
             .Filter(x => x.Priority)
@@ -57,7 +57,7 @@ public sealed class TicketResource : Resource<Ticket>
                 .Entry(x => x.Topic)
                 .Entry(x => x.Assignee!.Name, e => e.Label("Assignee"))
                 .Entry(x => x.CreatedAt, e => e.Label("Created"))
-                .Entry(x => x.DueAt, e => e.Label("Due"))
+                .Entry(x => x.DueAt, e => e.Label("Due").DateTime())
                 .Entry(x => x.SolvedAt, e => e.Label("Solved")), columns: 4)
             .Section("Customer", s => s
                 .Entry(x => x.Customer.Name, e => e.Label("Name"))
