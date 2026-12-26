@@ -33,7 +33,7 @@ public sealed class OrderResource : Resource<Order>
             .Filter(o => o.Customer)
             .Filter(o => o.PlacedAt, "Placed")
             .Filter(o => o.ShippingMethod, "Shipping")
-            .Filter("Partly paid", _ => o => o.PaidAmount > 0 && o.PaidAmount < o.Total)
+            .Filter("Partly paid", _ => o => o.Status == OrderStatus.New && o.PaidAmount > 0)
             .Tab("All")
             .Tab("To pay", _ => o => o.Status == OrderStatus.New, "clock", Tone.Warning)
             .Tab("To pack", _ => o => o.Status == OrderStatus.Paid, "credit-card", Tone.Info)
