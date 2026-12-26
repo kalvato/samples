@@ -46,7 +46,7 @@ For another SQL Server or PostgreSQL, change the connection in `appsettings.json
 | `Admin/StockDashboard.cs` | The first page |
 | `Data/Entities.cs` | The classes, and the kinds of movements with their colors |
 | `Data/StockReason.cs` | Tells the list of movements why an amount changed |
-| `Data/SampleData.cs` | The sample data. It moves along with the calendar at each start, so it never looks old. Changes that you make stay where they are |
+| `Data/SampleData.cs` | The sample data. It moves along with the calendar at each start, so it never looks old. Records that you add stay where they are |
 | `Program.cs` | The database, the panel and its address |
 
 Uploaded pictures go to the folder `kalvato-files`. [Going live](https://kalvato.com/guide/going-live) shows how to keep them somewhere else.

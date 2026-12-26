@@ -8,6 +8,12 @@ public class SampleClock
     public int Id { get; set; }
 
     public DateTimeOffset Now { get; set; }
+
+    /// <summary>Orders with a higher number are yours, and stay where they are.</summary>
+    public int LastOrder { get; set; }
+
+    /// <summary>Payments with a higher number are yours, and stay where they are.</summary>
+    public int LastPayment { get; set; }
 }
 
 /// <summary>
@@ -41,12 +47,12 @@ public static class SampleData
             return;
         }
 
-        foreach (var order in await db.Orders.Include(o => o.Payments).Where(o => o.PlacedAt <= last).ToListAsync())
+        foreach (var order in await db.Orders.Include(o => o.Payments).Where(o => o.Id <= clock.LastOrder).ToListAsync())
         {
             order.PlacedAt = Move(order.PlacedAt)!.Value;
             order.ShippedAt = Move(order.ShippedAt);
             order.DeliveredAt = Move(order.DeliveredAt);
-            foreach (var payment in order.Payments)
+            foreach (var payment in order.Payments.Where(p => p.Id <= clock.LastPayment))
             {
                 payment.ReceivedAt = Move(payment.ReceivedAt)!.Value;
             }
@@ -156,7 +162,14 @@ public static class SampleData
 
         db.AddRange(products);
         db.AddRange(customers);
-        db.Add(new SampleClock { Now = now });
+        await db.SaveChangesAsync();
+
+        db.Add(new SampleClock
+        {
+            Now = now,
+            LastOrder = await db.Orders.MaxAsync(x => x.Id),
+            LastPayment = await db.Set<Payment>().MaxAsync(x => x.Id),
+        });
         await db.SaveChangesAsync();
     }
 }

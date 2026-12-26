@@ -8,6 +8,12 @@ public class SampleClock
     public int Id { get; set; }
 
     public DateTimeOffset Now { get; set; }
+
+    /// <summary>Tickets with a higher number are yours, and stay where they are.</summary>
+    public int LastTicket { get; set; }
+
+    /// <summary>Replies with a higher number are yours, and stay where they are.</summary>
+    public int LastReply { get; set; }
 }
 
 /// <summary>
@@ -41,12 +47,12 @@ public static class SampleData
             return;
         }
 
-        foreach (var ticket in await db.Tickets.Include(t => t.Replies).Where(t => t.CreatedAt <= last).ToListAsync())
+        foreach (var ticket in await db.Tickets.Include(t => t.Replies).Where(t => t.Id <= clock.LastTicket).ToListAsync())
         {
             ticket.CreatedAt = ticket.CreatedAt.AddDays(days);
             ticket.DueAt = ticket.DueAt.AddDays(days);
             ticket.SolvedAt = ticket.SolvedAt <= last ? ticket.SolvedAt.Value.AddDays(days) : ticket.SolvedAt;
-            foreach (var reply in ticket.Replies.Where(r => r.SentAt <= last))
+            foreach (var reply in ticket.Replies.Where(r => r.Id <= clock.LastReply))
             {
                 reply.SentAt = reply.SentAt.AddDays(days);
             }
@@ -140,7 +146,14 @@ public static class SampleData
 
         db.AddRange(team);
         db.AddRange(customers);
-        db.Add(new SampleClock { Now = now });
+        await db.SaveChangesAsync();
+
+        db.Add(new SampleClock
+        {
+            Now = now,
+            LastTicket = await db.Tickets.MaxAsync(x => x.Id),
+            LastReply = await db.Set<Reply>().MaxAsync(x => x.Id),
+        });
         await db.SaveChangesAsync();
     }
 }

@@ -8,6 +8,9 @@ public class SampleClock
     public int Id { get; set; }
 
     public DateTimeOffset Now { get; set; }
+
+    /// <summary>Appointments with a higher number are yours, and stay where they are.</summary>
+    public int LastAppointment { get; set; }
 }
 
 /// <summary>
@@ -39,7 +42,7 @@ public static class SampleData
     {
         var (last, now) = (clock.Now, DateTimeOffset.UtcNow);
         var days = Math.Floor((now - last).TotalDays / 7) * 7;
-        foreach (var appointment in await db.Appointments.Where(a => a.BookedAt <= last).ToListAsync())
+        foreach (var appointment in await db.Appointments.Where(a => a.Id <= clock.LastAppointment).ToListAsync())
         {
             if (days > 0)
             {
@@ -137,7 +140,13 @@ public static class SampleData
         db.AddRange(services);
         db.AddRange(stylists);
         db.AddRange(clients);
-        db.Add(new SampleClock { Now = now });
+        await db.SaveChangesAsync();
+
+        db.Add(new SampleClock
+        {
+            Now = now,
+            LastAppointment = await db.Appointments.MaxAsync(x => x.Id),
+        });
         await db.SaveChangesAsync();
     }
 }

@@ -9,6 +9,12 @@ public class SampleClock
     public int Id { get; set; }
 
     public DateTimeOffset Now { get; set; }
+
+    /// <summary>Customers with a higher number are yours, and stay where they are.</summary>
+    public int LastCustomer { get; set; }
+
+    /// <summary>Conversations with a higher number are yours, and stay where they are.</summary>
+    public int LastConversation { get; set; }
 }
 
 /// <summary>
@@ -44,16 +50,18 @@ public static class SampleData
             return;
         }
 
-        foreach (var customer in await db.Customers.Include(c => c.Conversations).Where(c => c.AddedAt <= last).ToListAsync())
+        foreach (var customer in await db.Customers.Include(c => c.Conversations).Where(c => c.Id <= clock.LastCustomer).ToListAsync())
         {
             customer.AddedAt = customer.AddedAt.AddDays(days);
-            if (customer.LastContactAt <= last)
+
+            // Once you log a conversation, the dates of the contact are yours too.
+            if (customer.Conversations.TrueForAll(c => c.Id <= clock.LastConversation))
             {
-                customer.LastContactAt = customer.LastContactAt.Value.AddDays(days);
+                customer.LastContactAt = customer.LastContactAt?.AddDays(days);
                 customer.NextContactOn = customer.NextContactOn?.AddDays(days);
             }
 
-            foreach (var conversation in customer.Conversations.Where(c => c.At <= last))
+            foreach (var conversation in customer.Conversations.Where(c => c.Id <= clock.LastConversation))
             {
                 conversation.At = conversation.At.AddDays(days);
             }
@@ -159,7 +167,14 @@ public static class SampleData
         }
 
         db.AddRange(team);
-        db.Add(new SampleClock { Now = now });
+        await db.SaveChangesAsync();
+
+        db.Add(new SampleClock
+        {
+            Now = now,
+            LastCustomer = await db.Customers.MaxAsync(x => x.Id),
+            LastConversation = await db.Set<Conversation>().MaxAsync(x => x.Id),
+        });
         await db.SaveChangesAsync();
     }
 }

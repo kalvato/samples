@@ -9,6 +9,9 @@ public class SampleClock
     public int Id { get; set; }
 
     public DateTimeOffset Now { get; set; }
+
+    /// <summary>Movements with a higher number are yours, and stay where they are.</summary>
+    public int LastMovement { get; set; }
 }
 
 /// <summary>
@@ -34,7 +37,7 @@ public static class SampleData
         await AddPicturesAsync(files);
     }
 
-    /// <summary>Moves the sample movements by the whole days that passed. Changes that you make stay where they are.</summary>
+    /// <summary>Moves the sample movements by the whole days that passed. Records that you add stay where they are.</summary>
     private static async Task MoveAsync(StockDb db, SampleClock clock)
     {
         var last = clock.Now;
@@ -44,7 +47,7 @@ public static class SampleData
             return;
         }
 
-        foreach (var movement in await db.Movements.Where(m => m.At <= last).ToListAsync())
+        foreach (var movement in await db.Movements.Where(m => m.Id <= clock.LastMovement).ToListAsync())
         {
             movement.At = movement.At.AddDays(days);
         }
@@ -151,7 +154,13 @@ public static class SampleData
             }
         }
 
-        db.Add(new SampleClock { Now = now });
+        await db.SaveChangesAsync();
+
+        db.Add(new SampleClock
+        {
+            Now = now,
+            LastMovement = await db.Movements.MaxAsync(x => x.Id),
+        });
         await db.SaveChangesAsync();
     }
 }
