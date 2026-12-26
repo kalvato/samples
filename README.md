@@ -7,6 +7,7 @@ Small, complete apps built with [Kalvato](https://kalvato.com), an open-source a
 | [Order desk](order-desk) | Totals, payments and shipping, with a button for each step |
 | [Bookings](bookings) | Appointments on a calendar. Drag one to move it |
 | [Help desk](help-desk) | Requests on a board, from new to solved |
+| [Stock and products](stock) | Pictures, prices and amounts, changed right in the list |
 
 ## Run one
 
