@@ -1,0 +1,24 @@
+# Kalvato samples
+
+Small, complete apps built with [Kalvato](https://kalvato.com), an open-source admin panel in plain C#. Each folder stands on its own: copy it, run it, and make it yours.
+
+| Sample | What it shows |
+| --- | --- |
+| [Order desk](order-desk) | Totals, payments and shipping, with a button for each step |
+| [Bookings](bookings) | Appointments on a calendar. Drag one to move it |
+| [Help desk](help-desk) | Requests on a board, from new to solved |
+
+## Run one
+
+You need the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer, and SQL Server LocalDB.
+
+```
+cd order-desk
+dotnet run
+```
+
+The README in each folder has the address and things to try.
+
+## License
+
+[MIT](LICENSE). Use the code in your own apps, also in commercial ones.

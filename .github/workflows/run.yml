@@ -1,0 +1,55 @@
+name: Run the samples
+
+# Starts every sample with the commands of its README, on a computer that has never seen it before.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      samples: ${{ steps.find.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: find
+        run: echo "samples=$(ls -d */ | tr -d / | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: list
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: ${{ fromJson(needs.list.outputs.samples) }}
+        os: [ubuntu-latest, windows-latest]
+    name: ${{ matrix.sample }} (${{ matrix.os == 'ubuntu-latest' && 'Docker' || 'LocalDB' }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.sample }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build -warnaserror
+      - if: runner.os == 'Linux'
+        run: docker compose up -d --wait
+      - name: Start the sample and open its first page
+        run: |
+          dotnet run ${{ runner.os == 'Linux' && '--launch-profile postgres' || '' }} > app.log 2>&1 &
+          address=$(grep -o 'http://localhost:[0-9]*' Properties/launchSettings.json | head -1)
+          for attempt in $(seq 60); do
+            if curl -fsSL -o page.html "$address"; then
+              grep -q '<title>' page.html && ! grep -E '^(fail|crit):' app.log && exit 0
+            fi
+            sleep 2
+          done
+          cat app.log
+          exit 1

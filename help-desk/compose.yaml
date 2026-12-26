@@ -1,0 +1,13 @@
+# A PostgreSQL database for this sample. It listens on port 5443, so it does not get in the way of another one.
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: sample
+      POSTGRES_DB: help_desk
+    ports:
+      - "127.0.0.1:5443:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d help_desk"]
+      interval: 2s
+      retries: 30
