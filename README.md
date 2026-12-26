@@ -10,6 +10,7 @@ Small, complete apps built with [Kalvato](https://kalvato.com), an open-source a
 | [Stock and products](stock) | Pictures, prices and amounts, changed right in the list |
 | [Customer records](customer-records) | Contacts, files and conversations, with comments from the whole team |
 | [Content](content) | Articles with rich text, pictures and tags, pages made of blocks, and the site that shows them |
+| [Members and staff](members) | Teams, people and accounts. Each role sees only what it may see |
 
 ## Run one
 
