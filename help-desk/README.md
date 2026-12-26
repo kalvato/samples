@@ -15,6 +15,14 @@ cd help-desk
 dotnet run
 ```
 
+**On any computer, with Docker:**
+
+```
+cd help-desk
+docker compose up -d --wait
+dotnet run --launch-profile postgres
+```
+
 Then open <http://localhost:5103>. The first start creates the database and fills it with sample data.
 
 For another SQL Server or PostgreSQL, change the connection in `appsettings.json`.
@@ -46,4 +54,4 @@ The button **Reply** saves the answer. It does not send an email, so add your ow
 - Remove the sample user in `Program.cs`, add [your sign-in](https://kalvato.com/guide/sign-in), and say who may open the panel. Outside the Development environment, the app does not start until you do.
 - Delete `SampleData.cs` and the `SampleClock` in the `DbContext`, and create the tables with EF Core migrations.
 
-To start over with fresh data, delete the database `KalvatoHelpDesk` and run the app again.
+To start over with fresh data, delete the database `KalvatoHelpDesk` (`docker compose down -v` with Docker) and run the app again.

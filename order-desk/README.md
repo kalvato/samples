@@ -15,6 +15,14 @@ cd order-desk
 dotnet run
 ```
 
+**On any computer, with Docker:**
+
+```
+cd order-desk
+docker compose up -d --wait
+dotnet run --launch-profile postgres
+```
+
 Then open <http://localhost:5101>. The first start creates the database and fills it with sample data.
 
 For another SQL Server or PostgreSQL, change the connection in `appsettings.json`.
@@ -45,4 +53,4 @@ For another SQL Server or PostgreSQL, change the connection in `appsettings.json
 - Remove the sample user in `Program.cs`, add [your sign-in](https://kalvato.com/guide/sign-in), and say who may open the panel. Outside the Development environment, the app does not start until you do.
 - Delete `SampleData.cs` and the `SampleClock` in the `DbContext`, and create the tables with EF Core migrations.
 
-To start over with fresh data, delete the database `KalvatoOrderDesk` and run the app again.
+To start over with fresh data, delete the database `KalvatoOrderDesk` (`docker compose down -v` with Docker) and run the app again.

@@ -10,14 +10,14 @@ Small, complete apps built with [Kalvato](https://kalvato.com), an open-source a
 
 ## Run one
 
-You need the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer, and SQL Server LocalDB.
+You need the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer, and SQL Server LocalDB or Docker.
 
 ```
 cd order-desk
 dotnet run
 ```
 
-The README in each folder has the address and things to try.
+The README in each folder has the address, the steps for Docker, and things to try.
 
 ## License
 
