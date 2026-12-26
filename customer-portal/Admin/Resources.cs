@@ -69,8 +69,6 @@ public sealed class RequestResource : Resource<Request>
             .Tab("All")
             .DefaultSort(x => x.SentAt, descending: true));
 
-        // Nobody edits a request here, but a file only opens where the form says that it is one.
-        r.Form(f => f.Field(x => x.Attachment).File(10, "requests", ".pdf", ".png", ".jpg", ".zip"));
         r.View(v => v
             .Section("Request", s => s
                 .Entry(x => x.Customer.Name, e => e.Label("Customer"))

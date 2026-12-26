@@ -7,7 +7,7 @@ namespace CustomerPortal.Portal;
 
 /// <summary>
 /// What a customer sees. The panel only shows records of the open company, in lists, links, choices, totals and files.
-/// Budgets and notes of the studio are locked, and the history is off, because it tells what the studio changed.
+/// Budgets and notes of the studio are locked, and the history is off, because it tells who at the studio changed what.
 /// </summary>
 public static class PortalPanel
 {
@@ -34,7 +34,7 @@ public static class PortalPanel
         r.WithoutHistory();
     }
 
-    /// <summary>The history shows every value that changed, also those that are not on the page.</summary>
+    /// <summary>The history names the person who made a change. Customers do not need to know who that was.</summary>
     internal static void WithoutHistory<T>(this ResourceBuilder<T> r) where T : class => r.Allow(Ability.History, _ => false);
 }
 
@@ -53,8 +53,6 @@ public sealed class PortalProjects : Resource<Project>
             .Filter(p => p.Status)
             .DefaultSort(p => p.DueOn, descending: true));
 
-        // Customers never edit a project, but a file only opens where the form says that it is one.
-        r.Form(f => f.Field(p => p.Files).Files(20, "projects", ".pdf", ".png", ".jpg", ".zip"));
         r.View(v => v.Section("Project", s => s
             .Entry(p => p.Status, e => e.Badge())
             .Entry(p => p.DueOn, e => e.Label("Due"))
